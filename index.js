@@ -25,6 +25,8 @@ console.log(user2.compareAge(user1));
 
 /* ESERCIZIO 2  */
 
+const listOfAnimals = [];
+
 class PetsData {
   constructor(_fullName, _petName, _petSpecies, _petBreed) {
     this.fullName = _fullName;
@@ -32,13 +34,20 @@ class PetsData {
     this.petSpecies = _petSpecies;
     this.petBreed = _petBreed;
   }
-  compareOwners(owner) {
-    this.fullName === owner.fullName ? console.log(`Same owner of ${this.petName}`) : console.log("New owner registered");
+  compareOwners(newOwner) {
+    const existingOwner = listOfAnimals.find((owner) => owner.fullName === newOwner.fullName);
+
+    if (existingOwner) {
+      console.log(`Same owner of ${existingOwner.petName}`);
+    } else {
+      console.log("New owner registered");
+    }
   }
 }
-const listOfAnimals = [];
+
 const form = document.getElementById("pet-form");
 
+// adds data inserted on the forms to  an array
 form.addEventListener("submit", function (e) {
   e.preventDefault();
   const ownerNameInput = document.getElementById("fullName");
@@ -48,18 +57,17 @@ form.addEventListener("submit", function (e) {
 
   const addedAnimal = new PetsData(ownerNameInput.value, petNameInput.value, petSpeciesInput.value, petBreedInput.value);
 
-  //first check if the data is already on the the data base to compare owners
-  loopListOfAnimals(addedAnimal);
+  // Check if owner already exists BEFORE adding to array
+  if (listOfAnimals.length > 0) {
+    listOfAnimals[0].compareOwners(addedAnimal);
+  } else {
+    console.log("New owner registered");
+  }
+
   //then add it to the array
   listOfAnimals.push(addedAnimal);
   console.log(listOfAnimals);
 });
-
-const loopListOfAnimals = (newAnimal) => {
-  for (let animal of listOfAnimals) {
-    animal.compareOwners(newAnimal);
-  }
-};
 
 const submitBtn = document.getElementById("submitBtn");
 
@@ -297,7 +305,6 @@ const renderBreedSelection = (species) => {
     const label = document.createElement("label");
     label.id = "breedLabel";
     label.htmlFor = "breedSelect";
-    console.log(typeof species);
     label.textContent = `Type ${species} breed: `; // Append label and select to the DOM
     breedSelector.appendChild(label);
     breedSelector.appendChild(input);
@@ -324,7 +331,6 @@ const renderBreedSelection = (species) => {
     const label = document.createElement("label");
     label.id = "breedLabel";
     label.htmlFor = "breedSelect";
-    console.log(typeof species);
     label.textContent = `Select ${species} breed: `; // Append label and select to the DOM
     breedSelector.appendChild(label);
     breedSelector.appendChild(select);
